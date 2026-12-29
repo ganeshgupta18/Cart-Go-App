@@ -12,7 +12,7 @@ const connectDB = async () => {
     throw new Error('MONGO_URI is not defined in environment variables');
   }
 
-  if (global._mongoosePromise) {
+  if (global._mongoosePromise && mongoose.connection.readyState === 2) {
     console.log('Waiting for existing connection promise...');
     cachedConnection = await global._mongoosePromise;
     const host = cachedConnection.connection?.host || mongoose.connection?.host || 'connected';
